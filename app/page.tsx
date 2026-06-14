@@ -55,6 +55,21 @@ const firecrawl = new FirecrawlApp({
   apiKey: process.env.NEXT_PUBLIC_FIRECRAWL_API_KEY || ""
 });
 
+// Initialize fastCRW (Firecrawl-compatible web scraper; single binary, self-host
+// or cloud). Uses the same @mendable/firecrawl-js client pointed at fastCRW's
+// base URL. Defaults to the managed cloud; override NEXT_PUBLIC_CRW_API_URL for
+// self-host. Note: this runs client-side, so the key is exposed to the browser.
+const crw = new FirecrawlApp({
+  apiKey: process.env.NEXT_PUBLIC_CRW_API_KEY || "",
+  apiUrl: process.env.NEXT_PUBLIC_CRW_API_URL || "https://fastcrw.com/api"
+});
+
+// Pick the scraper provider. Defaults to Firecrawl; set
+// NEXT_PUBLIC_SCRAPER_PROVIDER=crw to use fastCRW instead. Additive — Firecrawl
+// remains the default and is left untouched.
+const scraper =
+  process.env.NEXT_PUBLIC_SCRAPER_PROVIDER === "crw" ? crw : firecrawl;
+
 // Utility functions
 const getApiUrl = (path: string) => {
   const apiRoute = process.env.NEXT_PUBLIC_API_ROUTE || 'http://localhost:3000';
@@ -361,7 +376,7 @@ export default function Home() {
       const zodSchema = convertJsonSchemaToZod(schemaRequest);
       console.log('Converted Zod Schema:', zodSchema);
 
-      const scrapeResult: ScrapeResult = await firecrawl.extract(selectedUrls, {
+      const scrapeResult: ScrapeResult = await scraper.extract(selectedUrls, {
         prompt: query,
         schema: zodSchema
       });

@@ -10,7 +10,7 @@ Build and deploy AI-powered APIs in seconds. This project allows you to create c
 
 - 🤖 Natural Language API Creation - Describe your data needs in plain English
 - 🔄 Automatic Schema Generation using OpenAI
-- 🌐 Intelligent Web Scraping with Firecrawl
+- 🌐 Intelligent Web Scraping with Firecrawl (or [fastCRW](https://fastcrw.com), a Firecrawl-compatible single-binary scraper you can self-host or run in the cloud)
 - ⚡ Real-time Data Updates with scheduled scraping
 - 🚀 Instant API Deployment
 - 📊 Structured Data Output with JSON Schema validation
@@ -71,7 +71,18 @@ SERPER_API_KEY=your_serper_key
 UPSTASH_REDIS_REST_URL=your_redis_url
 UPSTASH_REDIS_REST_TOKEN=your_redis_token
 NEXT_PUBLIC_API_ROUTE=http://localhost:3000  # Your API base URL
+
+# Optional: use fastCRW (Firecrawl-compatible) instead of Firecrawl
+# NEXT_PUBLIC_SCRAPER_PROVIDER=crw
+# NEXT_PUBLIC_CRW_API_KEY=your_crw_key
+# NEXT_PUBLIC_CRW_API_URL=https://fastcrw.com/api  # override for self-host
 ```
+
+> Web scraping defaults to Firecrawl. To use [fastCRW](https://fastcrw.com)
+> instead, set `NEXT_PUBLIC_SCRAPER_PROVIDER=crw` and provide
+> `NEXT_PUBLIC_CRW_API_KEY`. fastCRW is Firecrawl-API-compatible, so the same
+> client is reused with a different base URL (`NEXT_PUBLIC_CRW_API_URL`,
+> defaulting to the managed cloud; point it at your own server to self-host).
 
 4. Run the development server:
 ```bash
